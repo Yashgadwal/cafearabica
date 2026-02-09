@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Arabica Café | Premium Culinary Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@100;300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold-primary: #af8f55;
+            --gold-light: #d4af37;
+            --bg-main: #ffffff;
+            --bg-surface: #f9f7f2;
+            --text-main: #1a1a1a;
+            --text-muted: #4a4a4a;
+            --border-color: rgba(175, 143, 85, 0.25);
+            --nav-bg: rgba(255, 255, 255, 0.8);
+        }
+
+         .weekend-card {
+            background-color: var(--bg-surface);
+            border: 2px solid var(--gold-primary);
+            position: relative;
+        }
+
+        .valentine-card {
+            background-color: var(--bg-surface);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .badge-weekend {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--gold-primary);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .dark {
+            --bg-main: #0f0f0f;
+            --bg-surface: #1a1a1a;
+            --text-main: #f5f2ed;
+            --text-muted: #a1a1aa;
+            --border-color: rgba(175, 143, 85, 0.4);
+            --nav-bg: rgba(15, 15, 15, 0.8);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        .luxury-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(to right, #af8f55, #d4af37, #af8f55);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .menu-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease, border-color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .menu-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .sticky-nav {
+            backdrop-filter: blur(20px);
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.4s ease;
+        }
+
+        .category-tab {
+            color: var(--text-main);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .category-tab.active {
+            opacity: 1;
+            color: var(--gold-primary);
+        }
+
+        .category-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold-primary);
+        }
+
+        .hero-bg {
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .price-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+        }
+
+        #themeToggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: var(--gold-primary);
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .valentine-card {
+            background-color: var(--bg-surface);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .dark .valentine-card {
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <div id="themeToggle" onclick="toggleTheme()">
+        <svg id="sunIcon" class="hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 110 8 4 4 0 010-8z">
+            </path>
+        </svg>
+        <svg id="moonIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+    </div>
+
+    <!-- Hero -->
+    <header class="relative hero-bg flex items-center justify-center text-center px-6">
+        <div class="z-10">
+            <h2 class="text-white text-[10px] tracking-[0.8em] mb-4 uppercase font-bold opacity-80">ESTABLISHED 2026
+            </h2>
+            <h1 class="luxury-serif text-white text-7xl md:text-9xl font-medium mb-6">Arabica Café</h1>
+            <div class="flex items-center justify-center gap-4 text-white">
+                <span class="h-[1px] w-12 bg-white/30"></span>
+                <p class="text-[10px] tracking-[0.4em] uppercase font-light">The Art of Fine Dining</p>
+                <span class="h-[1px] w-12 bg-white/30"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nav -->
+    <nav class="sticky top-0 z-50 sticky-nav">
+        <div class="container mx-auto">
+            <div
+                class="flex overflow-x-auto no-scrollbar py-6 px-6 space-x-10 items-center justify-start md:justify-center text-[10px] font-bold uppercase tracking-[0.3em]">
+                <a href="#valentines" class="category-tab active text-red-500">Valentine's Offer</a>
+                <a href="#weekend" class="category-tab active text-red-500">Weekend Offer</a>
+                <a href="#pizza" class="category-tab">Pizza</a>
+                <a href="#pasta" class="category-tab">Pasta</a>
+                <a href="#mains" class="category-tab">Mains</a>
+                <a href="#beverages" class="category-tab">Beverages</a>
+                <a href="#desserts" class="category-tab">Desserts</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-20">
+
+        <div class="max-w-md mx-auto mb-24">
+            <input type="text" id="menuSearch" placeholder="FIND YOUR FAVORITE"
+                class="w-full bg-transparent border-b border-stone-300 dark:border-stone-700 py-4 px-2 focus:outline-none focus:border-gold-primary transition-all text-center text-[10px] font-bold tracking-[0.3em] uppercase">
+        </div>
+
+        <div id="menuContent" class="space-y-40">
+
+            <!-- VALENTINE SECTION -->
+            <section id="valentines" class="scroll-mt-32">
+                <div class="text-center mb-16">
+                    <span class="luxury-serif text-red-500 italic text-2xl mb-2 block">The Lover's Menu</span>
+                    <h2 class="text-6xl md:text-8xl luxury-serif italic">Valentine's Atelier 🌹</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8" id="valentineItems">
+                    <div class="valentine-card rounded-3xl p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] font-bold tracking-[0.2em] text-red-500 uppercase mb-4 block">Combo
+                                I</span>
+                            <h3 class="luxury-serif text-4xl italic mb-2">Love Bite Combo 💑</h3>
+                            <p class="text-sm opacity-60 italic mb-8">Aloo Tikki Burger, Salted Fries, & 2 Masala Chai.
+                                Served with heart-shape plating.</p>
+                        </div>
+                        <div class="flex justify-between items-end border-t border-red-500/10 pt-6">
+                            <span class="text-[9px] font-bold uppercase tracking-widest opacity-40">Offer Price</span>
+                            <span class="price-tag">₹299</span>
+                        </div>
+                    </div>
+
+                    <div class="valentine-card rounded-3xl p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] font-bold tracking-[0.2em] text-red-500 uppercase mb-4 block">Combo
+                                II</span>
+                            <h3 class="luxury-serif text-4xl italic mb-2">Sweet Date Combo ❤️</h3>
+                            <p class="text-sm opacity-60 italic mb-8">Veg Smash Burger, Peri Peri Fries, & 2 Cold
+                                Coffee. Perfect for student couples.</p>
+                        </div>
+                        <div class="flex justify-between items-end border-t border-red-500/10 pt-6">
+                            <span class="text-[9px] font-bold uppercase tracking-widest opacity-40">Offer Price</span>
+                            <span class="price-tag">₹399</span>
+                        </div>
+                    </div>
+
+                    <div class="valentine-card rounded-3xl p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] font-bold tracking-[0.2em] text-red-500 uppercase mb-4 block">Combo
+                                III</span>
+                            <h3 class="luxury-serif text-4xl italic mb-2">Arabica Love Combo 🌹</h3>
+                            <p class="text-sm opacity-60 italic mb-8">Margherita Pizza, Alfredo Pasta, & 2 Cappuccino.
+                                Premium romantic curation.</p>
+                        </div>
+                        <div class="flex justify-between items-end border-t border-red-500/10 pt-6">
+                            <span class="text-[9px] font-bold uppercase tracking-widest opacity-40">Offer Price</span>
+                            <span class="price-tag">₹599</span>
+                        </div>
+                    </div>
+
+                    <div class="valentine-card rounded-3xl p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] font-bold tracking-[0.2em] text-red-500 uppercase mb-4 block">Combo
+                                IV</span>
+                            <h3 class="luxury-serif text-4xl italic mb-2">Forever Together Combo 💖</h3>
+                            <p class="text-sm opacity-60 italic mb-8">Farmhouse Pizza, Paneer Inferno Burger, 2
+                                Signature Shakes, & Choco Lava Cake.</p>
+                        </div>
+                        <div class="flex justify-between items-end border-t border-red-500/10 pt-6">
+                            <span class="text-[9px] font-bold uppercase tracking-widest opacity-40">Offer Price</span>
+                            <span class="price-tag">₹899</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 grid md:grid-cols-4 gap-6">
+                    <div class="p-6 text-center border border-red-500/10 rounded-2xl bg-red-500/5">
+                        <span class="text-2xl block mb-2">🌹</span>
+                        <p class="text-[9px] font-bold uppercase tracking-widest opacity-60">Free Rose on Entry</p>
+                    </div>
+                    <div class="p-6 text-center border border-red-500/10 rounded-2xl bg-red-500/5">
+                        <span class="text-2xl block mb-2">💌</span>
+                        <p class="text-[9px] font-bold uppercase tracking-widest opacity-60">Love Message Wall</p>
+                    </div>
+                    <div class="p-6 text-center border border-red-500/10 rounded-2xl bg-red-500/5">
+                        <span class="text-2xl block mb-2">📸</span>
+                        <p class="text-[9px] font-bold uppercase tracking-widest opacity-60">Couple Selfie Spot</p>
+                    </div>
+                    <div class="p-6 text-center border border-red-500/10 rounded-2xl bg-red-500/5">
+                        <span class="text-2xl block mb-2">🔁</span>
+                        <p class="text-[9px] font-bold uppercase tracking-widest opacity-60">10% Off Next Visit</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WEEKEND OFFERS SECTION -->
+            <section id="weekend" class="scroll-mt-32">
+                <div class="text-center mb-16">
+                    <span class="luxury-serif text-gold-primary italic text-2xl mb-2 block">Exclusive Curations</span>
+                    <h2 class="text-6xl md:text-8xl luxury-serif italic">Weekend Specials ✨</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Student Saver -->
+                    <div class="weekend-card rounded-3xl p-10 flex flex-col justify-between overflow-hidden">
+                        <div class="badge-weekend">Exclusive</div>
+                        <div>
+                            <span
+                                class="text-[9px] font-bold tracking-[0.2em] text-gold-primary uppercase mb-4 block">Weekend
+                                Combo I</span>
+                            <h3 class="luxury-serif text-4xl italic mb-2">Student Saver Combo 🎓</h3>
+                            <p class="text-sm opacity-60 italic mb-8">Veg Smash Burger, Salted Fries, & Masala Chai. A
+                                premium break without the premium price.</p>
+                        </div>
+                        <div class="flex justify-between items-end border-t border-gold-primary/10 pt-6">
+                            <span class="text-[9px] font-bold uppercase tracking-widest opacity-40">Weekend Price</span>
+                            <span class="price-tag">₹249</span>
+                        </div>
+                    </div>
+
+                    <!-- Friends Hangout -->
+                    <div class="weekend-card rounded-3xl p-10 flex flex-col justify-between overflow-hidden">
+                        <div class="badge-weekend">Exclusive</div>
+                        <div>
+                            <span
+                                class="text-[9px] font-bold tracking-[0.2em] text-gold-primary uppercase mb-4 block">Weekend
+                                Combo II</span>
+                            <h3 class="luxury-serif text-4xl italic mb-2">Friends Hangout Combo 👫</h3>
+                            <p class="text-sm opacity-60 italic mb-8">Margherita Pizza, Peri Peri Fries, & 2 Cold
+                                Coffees. Designed for the perfect catch-up.</p>
+                        </div>
+                        <div class="flex justify-between items-end border-t border-gold-primary/10 pt-6">
+                            <span class="text-[9px] font-bold uppercase tracking-widest opacity-40">Weekend Price</span>
+                            <span class="price-tag">₹399</span>
+                        </div>
+                    </div>
+
+                    <!-- Couple Coffee Date -->
+                    <div class="weekend-card rounded-3xl p-10 flex flex-col justify-between overflow-hidden">
+                        <div class="badge-weekend">Exclusive</div>
+                        <div>
+                            <span
+                                class="text-[9px] font-bold tracking-[0.2em] text-gold-primary uppercase mb-4 block">Weekend
+                                Combo III</span>
+                            <h3 class="luxury-serif text-4xl italic mb-2">Couple Coffee Date Combo ❤️</h3>
+                            <p class="text-sm opacity-60 italic mb-8">Alfredo Pasta, Choco Lava Cake, & 2 Cappuccinos.
+                                Perfect for romantic weekend vibes.</p>
+                        </div>
+                        <div class="flex justify-between items-end border-t border-gold-primary/10 pt-6">
+                            <span class="text-[9px] font-bold uppercase tracking-widest opacity-40">Weekend Price</span>
+                            <span class="price-tag">₹549</span>
+                        </div>
+                    </div>
+
+                    <!-- Big Chill Group -->
+                    <div class="weekend-card rounded-3xl p-10 flex flex-col justify-between overflow-hidden">
+                        <div class="badge-weekend">Exclusive</div>
+                        <div>
+                            <span
+                                class="text-[9px] font-bold tracking-[0.2em] text-gold-primary uppercase mb-4 block">Weekend
+                                Combo IV</span>
+                            <h3 class="luxury-serif text-4xl italic mb-2">Big Chill Group Combo 🎉</h3>
+                            <p class="text-sm opacity-60 italic mb-8">Farmhouse Pizza, Veg Smash Burger, Loaded Fries, &
+                                2 Cold Coffees. The ultimate group feast.</p>
+                        </div>
+                        <div class="flex justify-between items-end border-t border-gold-primary/10 pt-6">
+                            <span class="text-[9px] font-bold uppercase tracking-widest opacity-40">Weekend Price</span>
+                            <span class="price-tag">₹699</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pizza" class="scroll-mt-32">
+                <div class="text-center mb-16">
+                    <h2 class="text-6xl md:text-8xl luxury-serif italic">Artisan Pizza</h2>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="pizzaItems"></div>
+            </section>
+
+            <section id="pasta" class="scroll-mt-32">
+                <div class="text-center mb-16">
+                    <h2 class="text-6xl md:text-8xl luxury-serif italic">Pasta Gallery</h2>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="pastaItems"></div>
+            </section>
+
+            <section id="mains" class="scroll-mt-32">
+                <div class="text-center mb-16">
+                    <h2 class="text-6xl md:text-8xl luxury-serif italic">Gourmet Mains</h2>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="burgerItems"></div>
+            </section>
+
+           <section id="beverages"
+    class="scroll-mt-32 bg-stone-950 text-stone-100 p-10 md:p-24 rounded-[4rem] relative overflow-hidden">
+
+    <div class="relative z-10">
+        <div class="text-center mb-20">
+            <h2 class="text-6xl md:text-8xl luxury-serif mb-6 gold-gradient italic">
+                Signature Beverages
+            </h2>
+            <p class="text-xs tracking-[0.3em] uppercase opacity-40">
+                Crafted Sips • Premium Taste • Arabica Experience
+            </p>
+        </div>
+
+        <!-- Coffee -->
+        <div class="mb-20">
+            <h3 class="luxury-serif text-4xl text-gold-light italic text-center mb-12">
+                Coffee Bar ☕
+            </h3>
+
+            <div id="coffeeItems"
+                class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+            </div>
+        </div>
+
+        <!-- Shakes / Cold -->
+        <div>
+            <h3 class="luxury-serif text-4xl text-gold-light italic text-center mb-12">
+                Cold Creations 🥤
+            </h3>
+
+            <div id="shakeItems"
+                class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+            </div>
+        </div>
+    </div>
+</section>
+
+            <section id="desserts" class="scroll-mt-32 pb-20">
+                <div class="text-center mb-16">
+                    <h2 class="text-6xl md:text-8xl luxury-serif italic">Confections</h2>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="dessertItems"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-stone-50 dark:bg-zinc-950 py-32 border-t border-gold-primary/10 text-center transition-colors">
+        <h2 class="luxury-serif text-4xl tracking-widest mb-10 gold-gradient">Arabica Café</h2>
+        <p class="text-stone-400 text-[8px] font-bold tracking-[0.4em] uppercase opacity-40">© 2026 Atelier Arabica |
+            Excellence as Standard</p>
+    </footer>
+
+    <script>
+        const menuData = {
+            pizza: [
+                { name: "Margherita Royale", price: 119, info: "San Marzano, Buffalo Mozzarella, Basil", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYWjz0q3sm2mhRf8ZRk7rCdpzWabI1rxjjWA&s" },
+                { name: "Cheesy Corn Fiesta", price: 149, info: "Sweet Corn, Triple Cheese Blend", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800" },
+                { name: "Garden Fresh", price: 179, info: "Bell Peppers, Olives, Zucchini", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=800" },
+                { name: "Farmhouse Pizza", price: 239, info: "Roasted Seasonal Harvest Veg", img: "https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&q=80&w=800" },
+                { name: "4 Cheese Heaven", price: 299, info: "Gorgonzola, Ricotta, Parmesan", img: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&q=80&w=800" }
+            ],
+            pasta: [
+                { name: "Arrabbiata", price: 179, info: "Piquant Red Sauce, Garlic, Chili", img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&q=80&w=800" },
+                { name: "Alfredo Signature", price: 199, info: "Rich White Cream, Aged Parmesan", img: "https://www.sharmispassions.com/wp-content/uploads/2015/12/alfredopasta2.jpg" },
+                { name: "Mama Rosa", price: 219, info: "Blush Pink Sauce, Sun-dried Tomatoes", img: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&q=80&w=800" },
+                { name: "Aglio e Olio", price: 219, info: "Olive Oil, Garlic, Chili Flakes", img: "https://images.unsplash.com/photo-1673442635965-34f1b36d8944?auto=format&fit=crop&q=80&w=800" }
+            ],
+            burgers: [
+                { name: "Crunch Supreme", price: 189, info: "Premium Crispy Vegetable Patty", img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&q=80&w=800" },
+                { name: "Triple Cheese Melt", price: 169, info: "Molten Cheddar Layering", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=800" },
+                { name: "Club Sandwich", price: 149, info: "Triple-deck Gourmet Bread", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=800" }
+            ],
+            coffee: [
+                { name: "Americano", price: 99, img: "https://media.istockphoto.com/id/1030018926/photo/coffee-americano-it-made-from-espresso-and-hot-water-uk.jpg?s=612x612&w=0&k=20&c=trsNtjalA6r9eGka845eO1nYOP0yogvLWqBAg-jsBlM=" },
+                { name: "Cappuccino", price: 119, img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80&w=800" },
+                { name: "Caramel Latte", price: 149, img: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&q=80&w=800" }
+            ],
+            shakes: [
+                { name: "Ferrero Luxe", price: 249, img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=800" },
+                { name: "Belgian Silk", price: 249, img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&q=80&w=800" },
+                { name: "Mint Mojito", price: 119, img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=800" }
+            ],
+            desserts: [
+                { name: "Choco Lava", price: 110, info: "Molten Belgian Center", img: "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&q=80&w=800" },
+                { name: "Crème Brulee", price: 159, info: "Brioche Base, Torched Sugar", img: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&q=80&w=800" }
+            ]
+        };
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+            document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // Initialize theme
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.getElementById('sunIcon').classList.remove('hidden');
+            document.getElementById('moonIcon').classList.add('hidden');
+        }
+
+        function createItemCard(item) {
+            return `
+                <div class="menu-card rounded-3xl group">
+                    <div class="image-container">
+                        <img src="${item.img}" alt="${item.name}" loading="lazy">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="luxury-serif text-3xl italic mb-2">${item.name}</h3>
+                        <p class="text-xs opacity-50 italic mb-6">${item.info || 'Arabica Atelier Selection'}</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-stone-100 dark:border-stone-800 transition-colors">
+                            <span class="text-[8px] font-bold uppercase tracking-widest opacity-30">Selection</span>
+                            <span class="price-tag">₹${item.price}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+       function createBeverageRow(item) {
+    return `
+        <div class="group bg-white/5 border border-white/10 rounded-3xl overflow-hidden
+                    hover:border-gold-primary hover:scale-105 transition-all duration-500">
+
+            <div class="h-48 overflow-hidden">
+                <img src="${item.img}" alt="${item.name}"
+                    class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+            </div>
+
+            <div class="p-6 text-center">
+                <h4 class="luxury-serif text-2xl italic mb-2 group-hover:text-gold-light transition">
+                    ${item.name}
+                </h4>
+
+                <p class="text-xs opacity-50 italic mb-4">
+                    ${item.info || "Handcrafted premium beverage"}
+                </p>
+
+                <span class="price-tag text-white text-xl">₹${item.price}</span>
+            </div>
+        </div>
+    `;
+}
+
+        function render() {
+            document.getElementById('pizzaItems').innerHTML = menuData.pizza.map(createItemCard).join('');
+            document.getElementById('pastaItems').innerHTML = menuData.pasta.map(createItemCard).join('');
+            document.getElementById('burgerItems').innerHTML = menuData.burgers.map(createItemCard).join('');
+            document.getElementById('dessertItems').innerHTML = menuData.desserts.map(createItemCard).join('');
+            document.getElementById('coffeeItems').innerHTML = menuData.coffee.map(createBeverageRow).join('');
+            document.getElementById('shakeItems').innerHTML = menuData.shakes.map(createBeverageRow).join('');
+        }
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            document.querySelectorAll("section").forEach(s => {
+                if (pageYOffset >= s.offsetTop - 300) current = s.getAttribute("id");
+            });
+            document.querySelectorAll(".category-tab").forEach(tab => {
+                tab.classList.toggle("active", tab.getAttribute("href").includes(current));
+            });
+        });
+
+        document.getElementById('menuSearch').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            document.querySelectorAll('.menu-card, .valentine-card').forEach(item => {
+                item.parentElement.style.display = item.innerText.toLowerCase().includes(term) ? '' : 'none';
+            });
+        });
+
+        render();
+    </script>
+</body>
+
+</html>
